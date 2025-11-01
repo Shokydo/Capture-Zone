@@ -1,0 +1,175 @@
+#==========================
+# CONFIGURATION VERSION: 1.1
+#==========================
+
+messages:
+  enter-zone: true
+  exit-zone: true
+
+zones:
+  # 🌾 ФЕРМА — мульти-чанковая зона (например, чанки -1,0; 0,0; 1,0)
+  farm:
+    name: "&aФерма ресурсов"
+    position-type: multi-chunk
+    chunk-list:
+      - "-1,0"
+      - "0,0"
+      - "1,0"
+    perimeter-min-y: 0
+    perimeter-max-y: 256
+    use-teams: false
+    spawn-delay: 0
+    despawn:
+      delay: 1200  # 60 секунд
+      commands-on-despawn-zone:
+        - "say &cФерма исчезает! Собирайте ресурсы быстрее!"
+    respawn:
+      delay: 300   # 15 секунд
+      commands-on-spawn-zone:
+        - "say &aФерма ресурсов появилась!"
+      commands-on-respawn-zone:
+        - "say &eФерма возродилась!"
+    capture:
+      mode: ADD
+      max-capture: 100
+      add-interval: 20
+      message-on-catch: "&6Ферма захвачена! Все игроки получают бонус!"
+    effect:
+      1:
+        type: perimeter
+        particle: VILLAGER_HAPPY
+        colors: "00FF00"
+        perimeter-min-y: 64
+        perimeter-max-y: 70
+        y-lines: 4
+        repeat-interval: 10
+        particle-count: 200
+    placeholders:
+      1:
+        type: bossbar
+        delay: 20
+        timer: "&a%zone_name% | Осталось: %zonecapture_despawn_timer%"
+    rewards:
+      - "give %player% wheat 16"
+      - "give %player% carrot 16"
+    reward-chances: false
+    reward-type: all
+
+  # ⚔️ АРЕНА — круглая PvP-зона
+  arena:
+    name: "&cАрена смерти"
+    position-type: circle
+    position: "200,64,200"
+    horizontal-radius: 25
+    vertical-radius: 20
+    use-teams: false
+    spawn-delay: 0
+    despawn:
+      delay: 1800  # 90 сек
+    respawn:
+      delay: 400   # 20 сек
+      commands-on-spawn-zone:
+        - "say &4Арена открыта! Заходите и сражайтесь!"
+    capture:
+      mode: ADD
+      max-capture: 200
+      add-interval: 10
+      message-on-catch: "&4Арена захвачена! Победитель получает алмазы!"
+    effect:
+      1:
+        type: hollow
+        particle: FLAME
+        colors: "FF0000"
+        effect-radius: 25
+        particle-count: 150
+        repeat-interval: 5
+        pulse: true
+        pulse-min: 20
+        pulse-max: 30
+        pulse-speed: 0.05
+    placeholders:
+      1:
+        type: bossbar
+        delay: 10
+        timer: "&4%zone_name% | Захват: %zonecapture_percent%% | Осталось: %zonecapture_despawn_timer%"
+    rewards:
+      - "give %player% diamond 3"
+    reward-chances: false
+
+  # 🔴 ПАВИЛЬОН АЛЬФА — квадратная зона (красная команда)
+  alpha_pavilion:
+    name: "&cПавильон Альфа"
+    position-type: cube
+    position: "300,64,300"
+    horizontal-radius: 15
+    vertical-radius: 10
+    use-teams: true
+    teams:
+      - red
+    spawn-delay: 0
+    despawn:
+      delay: 1000  # 50 сек
+    respawn:
+      delay: 200   # 10 сек
+    capture:
+      mode: multiplier
+      multiplier: 1.2
+      max-capture: 100
+      add-interval: 20
+      message-on-catch: "&cПавильон Альфа захвачен командой &4%capturezones_team_name%&c!"
+    effect:
+      1:
+        type: hollow
+        particle: REDSTONE
+        colors: "FF0000"
+        effect-radius: 15
+        particle-count: 100
+        repeat-interval: 20
+        team-colors: true
+    placeholders:
+      1:
+        type: bossbar
+        delay: 20
+        timer: "&c%zone_name% | Захват: %zonecapture_percent%%"
+    rewards:
+      - "give %player% red_dye 10"
+    reward-chances: false
+
+  # 🔵 ПАВИЛЬОН БЕТА — квадратная зона напротив Альфы (синяя команда)
+  beta_pavilion:
+    name: "&9Павильон Бета"
+    position-type: cube
+    position: "300,64,350"  # смещён по Z, чтобы быть "напротив"
+    horizontal-radius: 15
+    vertical-radius: 10
+    use-teams: true
+    teams:
+      - blue
+    spawn-delay: 0
+    despawn:
+      delay: 1000
+    respawn:
+      delay: 200
+    capture:
+      mode: multiplier
+      multiplier: 1.2
+      max-capture: 100
+      add-interval: 20
+      message-on-catch: "&9Павильон Бета захвачен командой &1%capturezones_team_name%&9!"
+    effect:
+      1:
+        type: hollow
+        particle: REDSTONE
+        colors: "0000FF"
+        effect-radius: 15
+        particle-count: 100
+        repeat-interval: 20
+        team-colors: true
+    placeholders:
+      1:
+        type: bossbar
+        delay: 20
+        timer: "&9%zone_name% | Захват: %zonecapture_percent%%"
+    rewards:
+      - "give %player% blue_dye 10"
+    reward-chances: false

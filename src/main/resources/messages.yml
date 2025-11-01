@@ -1,0 +1,48 @@
+# messages.yml — все текстовые сообщения плагина CaptureZones
+
+enter-zone: "&aВы вошли в зону захвата: &e%zone_name%"
+exit-zone: "&cВы вышли из зоны захвата: &e%zone_name%"
+
+command-no-permission: "Нет прав."
+command-player-only: "Эта команда доступна только игрокам."
+
+command-reload-success: "&aКонфигурация перезагружена."
+
+command-respawn-usage: "&cИспользование: /cz respawn <id|all>"
+command-respawn-zone-not-found: "&cЗона с ID '%id%' не найдена."
+command-respawn-zone-disabled: "&cЗона '%id%' отключена и не может быть заспавнена."
+command-respawn-success-all: "&aЗаспавнено %count% зон."
+command-respawn-success-one: "&aЗона '%id%' заспавнена."
+
+command-spawn-usage: "&cИспользование: /cz spawn <id>"
+command-spawn-zone-not-found: "&cЗона с ID '%id%' не найдена в конфиге."
+command-spawn-zone-disabled: "&cЗона '%id%' отключена и не может быть заспавнена."
+command-spawn-success: "&aЗона '%id%' заспавнена на вашей позиции."
+
+command-remove-usage: "&cИспользование: /cz remove <id|all>"
+command-remove-zone-not-found: "&cЗона '%id%' не найдена."
+command-remove-already-removed: "&cЗона уже удалена."
+command-remove-disabled: "&cЗона отключена — удаление невозможно."
+command-remove-success-all: "&aУдалено %count% зон."
+command-remove-success-one: "&aЗона '%id%' удалена."
+
+command-off-usage: "&cИспользование: /cz off <id|all>"
+command-off-zone-not-found: "&cЗона '%id%' не найдена."
+command-off-already-disabled: "&cЗона уже отключена."
+command-off-success-all: "&aОтключено %count% зон."
+command-off-success-one: "&aЗона '%id%' отключена."
+
+command-on-usage: "&cИспользование: /cz on <id|all>"
+command-on-zone-not-found: "&cЗона '%id%' не найдена."
+command-on-already-enabled: "&cЗона уже включена."
+command-on-success-all: "&aВключено %count% зон."
+command-on-success-one: "&aЗона '%id%' включена."
+
+help:
+  - "&6=== CaptureZones Help ==="
+  - "/cz reload — перезагрузить конфиг"
+  - "/cz respawn <id|all> — заспавнить зону(ы) из конфига"
+  - "/cz spawn <id> — заспавнить зону на своей позиции"
+  - "/cz remove <id|all> — удалить зону(ы) с таймером респавна"
+  - "/cz off <id|all> — отключить зону(ы)"
+  - "/cz on <id|all> — включить зону(ы)"

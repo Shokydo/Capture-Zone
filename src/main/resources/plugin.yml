@@ -1,0 +1,38 @@
+name: CaptureZones
+version: 1.2
+main: ru.shakydo.capturezones.CaptureZones
+api-version: 1.21
+authors: [Shakydo]
+description: Territory capture system with chunk-based zones
+
+commands:
+  cz:
+    description: Main command for CaptureZones
+    usage: /cz <command> [args]
+    permission: capturezones.use
+
+permissions:
+  capturezones.use:
+    default: op
+  capturezones.reload:
+    default: op
+  capturezones.respawn:
+    default: op
+  capturezones.spawn:
+    default: op
+  capturezones.remove:
+    default: op
+  capturezones.off:
+    default: op
+  capturezones.on:
+    default: op
+  capturezones.*:
+    children:
+      - capturezones.use
+      - capturezones.reload
+      - capturezones.respawn
+      - capturezones.spawn
+      - capturezones.remove
+      - capturezones.off
+      - capturezones.on
+      - capturezones.notify

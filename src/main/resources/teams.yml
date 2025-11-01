@@ -1,0 +1,11 @@
+teams:
+  red:
+    name: "Красные"
+    permission: "team.red"
+    color: "&c"
+    particle-colors: "#FF0000"
+  blue:
+    name: "Синие"
+    permission: "team.blue"
+    color: "&9"
+    particle-colors: "#0000FF"
